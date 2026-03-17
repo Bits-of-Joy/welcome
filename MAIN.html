@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>88号驿站 · Station 88</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+SC:wght@300;400&family=DM+Mono:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #f7f3ed;
+    --cream: #efe9df;
+    --gold: #c9a84c;
+    --gold-light: #e8d49a;
+    --dust: #8c7b6b;
+    --rust: #a0522d;
+    --sage: #6b7c6b;
+    --mist: #d4cfc8;
+    --red-seal: #c0392b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(247,243,237,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--mist);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--dust); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── PAGE SECTIONS ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  #hero {
+    padding: 0;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  .hero-top {
+    padding: 6rem 2.5rem 3rem;
+    display: flex; align-items: flex-start; gap: 4rem;
+  }
+  .hero-title-block { flex: 1; }
+  .station-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    color: var(--dust); margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.08;
+    color: var(--ink);
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.1rem;
+    color: var(--dust); margin-top: 1rem; line-height: 1.6;
+  }
+  .welcome-msg {
+    max-width: 380px;
+    font-size: 0.82rem; line-height: 1.85; color: var(--dust);
+    border-left: 1.5px solid var(--gold-light);
+    padding-left: 1.25rem; margin-top: 2rem;
+  }
+  .hero-divider {
+    height: 1px; background: linear-gradient(to right, transparent, var(--mist), transparent);
+    margin: 2rem 2.5rem;
+  }
+
+  /* ── EPISODES GRID ── */
+  .episodes-section { padding: 1.5rem 2.5rem 4rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--dust); margin-bottom: 2rem;
+  }
+  .episodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5px;
+    border: 1.5px solid var(--mist);
+  }
+  .ep-card {
+    background: var(--paper);
+    padding: 1.75rem;
+    border: 0.5px solid var(--mist);
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ep-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .ep-card:hover { background: var(--cream); }
+  .ep-card:hover::before { transform: scaleX(1); }
+  .ep-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; color: var(--dust); letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+  .ep-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; line-height: 1.3; margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .ep-guest { font-size: 0.75rem; color: var(--dust); margin-bottom: 1rem; }
+  .ep-meta {
+    display: flex; gap: 1rem; font-size: 0.68rem;
+    color: var(--dust); font-family: 'DM Mono', monospace;
+  }
+  .ep-status {
+    display: inline-block; padding: 0.2rem 0.6rem;
+    font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 0.5px solid var(--gold); color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    margin-top: 1rem;
+  }
+  .ep-status.live { border-color: var(--sage); color: var(--sage); }
+
+  /* ── GUEST ACCESS ── */
+  #guest-page { padding: 7rem 2.5rem 4rem; }
+  .access-wrapper {
+    max-width: 520px; margin: 0 auto;
+    text-align: center;
+  }
+  .access-wrapper h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; margin-bottom: 0.5rem;
+  }
+  .access-wrapper .sub {
+    font-size: 0.8rem; color: var(--dust); margin-bottom: 3rem; line-height: 1.6;
+  }
+  .code-input-area {
+    background: var(--cream);
+    border: 1px solid var(--mist);
+    padding: 2.5rem;
+    text-align: left;
+  }
+  .code-input-area label {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--dust); display: block; margin-bottom: 0.75rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .code-input-area input {
+    width: 100%; background: var(--paper);
+    border: 1px solid var(--mist); padding: 0.85rem 1rem;
+    font-family: 'DM Mono', monospace; font-size: 1.1rem;
+    letter-spacing: 0.3em; color: var(--ink); outline: none;
+    transition: border-color 0.2s;
+  }
+  .code-input-area input:focus { border-color: var(--gold); }
+  .code-hint {
+    font-size: 0.68rem; color: var(--dust); margin-top: 0.5rem;
+  }
+  .btn-enter {
+    width: 100%; margin-top: 1.5rem;
+    background: var(--ink); color: var(--paper);
+    border: none; padding: 0.9rem;
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-enter:hover { background: var(--gold); }
+  .error-msg {
+    font-size: 0.72rem; color: var(--red-seal);
+    margin-top: 0.75rem; display: none; font-family: 'DM Mono', monospace;
+  }
+
+  /* ── EPISODE GUEST PORTAL ── */
+  #portal-page { padding: 5rem 2.5rem 4rem; }
+  .portal-header {
+    border-bottom: 1px solid var(--mist);
+    padding-bottom: 2rem; margin-bottom: 3rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .portal-greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; color: var(--dust); margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .portal-ep-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+  }
+  .portal-stamp {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    color: var(--dust); text-align: right; letter-spacing: 0.1em;
+  }
+
+  /* ── TABS ── */
+  .portal-tabs {
+    display: flex; gap: 0; border-bottom: 1px solid var(--mist);
+    margin-bottom: 2.5rem;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 0.75rem 1.5rem;
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: none; border: none; cursor: pointer;
+    color: var(--dust); border-bottom: 2px solid transparent;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--gold); }
+
+  /* ── TAB PANELS ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── SCHEDULE / CALENDAR ── */
+  .schedule-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .sched-slot {
+    background: var(--cream); border: 1px solid var(--mist);
+    padding: 1.5rem;
+  }
+  .sched-slot-label {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.15em; color: var(--dust); margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+  .sched-slot-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; margin-bottom: 1rem; color: var(--ink);
+  }
+  .sched-tz-row {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .tz-item { font-size: 0.72rem; color: var(--dust); }
+  .tz-item span { font-family: 'DM Mono', monospace; color: var(--ink); }
+  .avail-toggle {
+    display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;
+  }
+  .avail-btn {
+    padding: 0.3rem 0.8rem; font-size: 0.62rem;
+    font-family: 'DM Mono', monospace; letter-spacing: 0.1em;
+    border: 1px solid var(--mist); background: var(--paper);
+    cursor: pointer; transition: all 0.2s; color: var(--dust);
+  }
+  .avail-btn.yes { background: var(--sage); border-color: var(--sage); color: white; }
+  .avail-btn.no { background: var(--red-seal); border-color: var(--red-seal); color: white; }
+
+  /* ── MUSIC ── */
+  .music-form { max-width: 640px; }
+  .music-row {
+    display: grid; grid-template-columns: 2fr 3fr 1fr;
+    gap: 0.75rem; margin-bottom: 0.75rem; align-items: center;
+  }
+  .music-label {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.1em; color: var(--dust); text-transform: uppercase;
+  }
+  .music-form input[type="text"] {
+    background: var(--paper); border: 1px solid var(--mist);
+    padding: 0.6rem 0.85rem; font-family: 'Inter', sans-serif;
+    font-size: 0.8rem; color: var(--ink); outline: none;
+    transition: border-color 0.2s; width: 100%;
+  }
+  .music-form input[type="text"]:focus { border-color: var(--gold); }
+  .music-time {
+    display: flex; gap: 4px; align-items: center;
+  }
+  .music-time input {
+    width: 60px; text-align: center;
+    background: var(--paper); border: 1px solid var(--mist);
+    padding: 0.6rem 0.4rem; font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--ink); outline: none;
+  }
+  .time-sep { font-size: 0.8rem; color: var(--dust); }
+
+  /* ── REVIEW / UPLOAD ── */
+  .review-stage {
+    border: 1px solid var(--mist); padding: 1.75rem;
+    margin-bottom: 1rem; background: var(--cream);
+    position: relative;
+  }
+  .review-stage.locked { opacity: 0.5; pointer-events: none; }
+  .review-stage.active { background: var(--paper); border-color: var(--gold); }
+  .review-stage .stage-num {
+    font-family: 'DM Mono', monospace; font-size: 0.58rem;
+    letter-spacing: 0.15em; color: var(--dust); margin-bottom: 0.5rem;
+  }
+  .review-stage h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400; margin-bottom: 0.75rem;
+  }
+  .upload-zone {
+    border: 1.5px dashed var(--mist); padding: 1.5rem;
+    text-align: center; cursor: pointer; transition: border-color 0.2s;
+    background: var(--paper);
+  }
+  .upload-zone:hover { border-color: var(--gold); }
+  .upload-zone p { font-size: 0.75rem; color: var(--dust); }
+  .upload-zone .file-type {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    color: var(--dust); margin-top: 0.3rem;
+  }
+  .comment-area {
+    width: 100%; background: var(--paper); border: 1px solid var(--mist);
+    padding: 0.85rem; font-family: 'Inter', sans-serif;
+    font-size: 0.8rem; color: var(--ink); resize: vertical;
+    min-height: 100px; outline: none; margin-top: 0.75rem;
+    transition: border-color 0.2s;
+  }
+  .comment-area:focus { border-color: var(--gold); }
+
+  /* ── SIGNING ── */
+  .signing-panel {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .sign-card {
+    background: var(--cream); border: 1px solid var(--mist); padding: 2rem;
+  }
+  .sign-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; margin-bottom: 1rem;
+  }
+  .signature-pad {
+    border: 1px solid var(--mist); background: var(--paper);
+    height: 100px; display: flex; align-items: center;
+    justify-content: center; margin-bottom: 1rem; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .signature-pad:hover { border-color: var(--gold); }
+  .signature-pad .hint { font-size: 0.7rem; color: var(--mist); }
+  .sign-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.4rem; color: var(--ink);
+    display: none;
+  }
+  .confirm-btn {
+    width: 100%; padding: 0.75rem;
+    background: var(--ink); color: var(--paper);
+    border: none; font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .confirm-btn:hover { background: var(--gold); }
+  .confirmed-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--sage); font-size: 0.72rem; font-family: 'DM Mono', monospace;
+    margin-top: 0.75rem;
+  }
+
+  /* ── PRIVACY ── */
+  .privacy-block {
+    max-width: 680px;
+    background: var(--cream); border-left: 3px solid var(--gold);
+    padding: 2rem 2.5rem; margin-bottom: 2rem;
+  }
+  .privacy-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; margin-bottom: 1rem; font-weight: 400;
+  }
+  .privacy-item {
+    font-size: 0.82rem; line-height: 1.9; color: var(--dust);
+    border-bottom: 0.5px solid var(--mist); padding: 0.6rem 0;
+  }
+  .privacy-item:last-child { border-bottom: none; }
+  .platforms { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .platform-pill {
+    border: 1px solid var(--mist); padding: 0.4rem 1rem;
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.1em; color: var(--dust);
+  }
+
+  /* ── PREPARATION ── */
+  .prep-card {
+    background: var(--cream); border: 1px solid var(--mist);
+    padding: 1.75rem; max-width: 500px; margin-bottom: 1rem;
+  }
+  .prep-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; margin-bottom: 1rem; font-weight: 400;
+  }
+  .prep-step {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 0.75rem;
+  }
+  .step-num {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    color: var(--gold); min-width: 1.5rem; margin-top: 0.15rem;
+  }
+  .step-text { font-size: 0.8rem; color: var(--dust); line-height: 1.6; }
+  .step-text a { color: var(--gold); text-decoration: none; }
+  .step-text a:hover { text-decoration: underline; }
+
+  /* ── CONTACT PAGE ── */
+  #contact-page { padding: 7rem 2.5rem 4rem; }
+  .contact-wrapper { max-width: 480px; }
+  .contact-wrapper h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300; margin-bottom: 0.5rem;
+  }
+  .contact-wrapper .sub {
+    font-size: 0.8rem; color: var(--dust); margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 1rem 0; border-bottom: 0.5px solid var(--mist);
+  }
+  .contact-type {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--dust); min-width: 80px;
+  }
+  .contact-val {
+    font-size: 0.85rem; color: var(--ink);
+  }
+  .contact-val a { color: var(--ink); text-decoration: none; }
+  .contact-val a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--mist); padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer .f-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 0.85rem; color: var(--dust);
+    max-width: 500px;
+  }
+  footer .f-logo {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    color: var(--mist); letter-spacing: 0.15em;
+  }
+
+  /* ── GENERAL ── */
+  .btn-ghost {
+    background: none; border: 1px solid var(--mist);
+    padding: 0.5rem 1.25rem; font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--dust); cursor: pointer; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-primary {
+    background: var(--ink); border: none;
+    padding: 0.6rem 1.5rem; font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--paper); cursor: pointer; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold); }
+  .field-label {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--dust);
+    display: block; margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; margin-bottom: 0.5rem;
+  }
+  .notice {
+    font-size: 0.75rem; color: var(--dust);
+    background: var(--cream); border-left: 2px solid var(--gold-light);
+    padding: 0.75rem 1rem; margin: 1rem 0; line-height: 1.6;
+  }
+  hr.divider {
+    border: none; border-top: 0.5px solid var(--mist);
+    margin: 2rem 0;
+  }
+  .saved-note {
+    font-size: 0.68rem; color: var(--sage);
+    font-family: 'DM Mono', monospace; margin-top: 0.75rem; display: none;
+  }
+
+  @media (max-width: 768px) {
+    .hero-top { flex-direction: column; gap: 2rem; padding: 5rem 1.5rem 2rem; }
+    .schedule-grid { grid-template-columns: 1fr; }
+    .signing-panel { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .episodes-section, #guest-page, #portal-page, #contact-page { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .music-row { grid-template-columns: 1fr 2fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">88号驿站</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Episodes</a></li>
+    <li><a href="#" onclick="showPage('guest')">Guest Access</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HOME PAGE ══ -->
+<div id="home-page" class="page active">
+  <div id="hero">
+    <div class="hero-top">
+      <div class="hero-title-block">
+        <p class="station-number">STATION · 88 · 号驿站</p>
+        <h1>Stories<br>from the<br><em>road.</em></h1>
+        <p class="tagline">"You get on a ship and the whole world fits into it."</p>
+        <p class="welcome-msg">
+          I created this space to walk alongside my guests — to honour your time, to cherish the stories you share, and to make our small collaboration as easy and joyful as possible.<br><br>
+          每一位嘉宾的到来都是礼物。
+        </p>
+      </div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="episodes-section">
+      <p class="section-label">All Episodes · 全部期数</p>
+      <div class="episodes-grid" id="episodes-container">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p class="f-quote">"每个人的生活都是传奇，希望我们永远内心热烈在流动的空间里寻找永恒的精神家园。"</p>
+    <p class="f-logo">88号驿站 · 王苔丝</p>
+  </footer>
+</div>
+
+<!-- ══ GUEST ACCESS PAGE ══ -->
+<div id="guest-page" class="page">
+  <div class="access-wrapper">
+    <p class="station-number" style="margin-bottom:1rem">GUEST · 嘉宾通道</p>
+    <h2>Welcome,<br>dear traveller.</h2>
+    <p class="sub">Enter the episode code shared with you to access your personalised coordination portal.<br>请输入主播发送给你的专属期数代码。</p>
+    <div class="code-input-area">
+      <label>Episode Code · 期数代码</label>
+      <input type="text" id="code-input" placeholder="e.g. EP001·TESS" maxlength="20"
+             oninput="this.value = this.value.toUpperCase()"
+             onkeydown="if(event.key==='Enter') verifyCode()">
+      <p class="code-hint">Code supports English and Chinese · 支持中英文</p>
+      <p class="error-msg" id="code-error">✕ Code not recognised. Please check with your host. · 代码不正确，请与主播确认。</p>
+      <button class="btn-enter" onclick="verifyCode()">Enter Portal · 进入</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EPISODE PORTAL PAGE ══ -->
+<div id="portal-page" class="page">
+  <div class="portal-header">
+    <div>
+      <p class="portal-greeting" id="portal-greeting">Welcome back, friend —</p>
+      <h2 class="portal-ep-title" id="portal-title">Episode 001 · Recent Travel</h2>
+    </div>
+    <div class="portal-stamp">
+      <div id="portal-date"></div>
+      <div style="margin-top:0.3rem">88号驿站</div>
+    </div>
+  </div>
+
+  <div class="portal-tabs">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">Overview · 概览</button>
+    <button class="tab-btn" onclick="switchTab('schedule', this)">Schedule · 时间安排</button>
+    <button class="tab-btn" onclick="switchTab('music', this)">Music · 音乐</button>
+    <button class="tab-btn" onclick="switchTab('prep', this)">Preparation · 准备</button>
+    <button class="tab-btn" onclick="switchTab('review', this)">Review · 审稿</button>
+    <button class="tab-btn" onclick="switchTab('sign', this)">Sign · 签署</button>
+    <button class="tab-btn" onclick="switchTab('privacy', this)">Privacy · 隐私</button>
+  </div>
+
+  <!-- OVERVIEW TAB -->
+  <div id="tab-overview" class="tab-panel active">
+    <p class="section-label">Episode Script Overview · 节目大纲</p>
+    <div id="script-outline"></div>
+    <hr class="divider">
+    <div class="notice">
+      📌 Please read through the outline above, then head to the <strong>Music</strong> tab to suggest your songs, and the <strong>Schedule</strong> tab to confirm timing. · 请阅读以上大纲，然后前往「音乐」和「时间安排」完成确认。
+    </div>
+  </div>
+
+  <!-- SCHEDULE TAB -->
+  <div id="tab-schedule" class="tab-panel">
+    <p class="section-label">Time Coordination · 时间协调</p>
+    <div class="notice">
+      All three sessions below need confirmation from both you and your host. Times shown in multiple timezones. · 以下三个时间需要双方确认。
+    </div>
+    <br>
+    <div class="schedule-grid" id="schedule-slots"></div>
+    <hr class="divider">
+    <p style="font-size:0.75rem; color: var(--dust); line-height: 1.8">
+      ⚠️ Times are for reference. Final schedule is always confirmed by host via WeChat. · 时间以主播微信最终确认为准。
+    </p>
+  </div>
+
+  <!-- MUSIC TAB -->
+  <div id="tab-music" class="tab-panel">
+    <p class="section-label">Music Preferences · 音乐偏好</p>
+    <div class="notice">
+      After reading the script, suggest music for each section. Any genre welcome — something that feels right for the story, or just what you love right now. · 读完大纲后，为每个环节推荐一首歌。风格不限，跟主题相关或者只是你最近喜欢的都可以。
+    </div>
+    <br>
+    <div class="music-form" id="music-form">
+      <!-- Populated by JS -->
+    </div>
+    <button class="btn-primary" style="margin-top:1.5rem" onclick="saveMusic()">Save Music Selections · 保存音乐</button>
+    <p class="saved-note" id="music-saved">✓ Saved · 已保存</p>
+  </div>
+
+  <!-- PREPARATION TAB -->
+  <div id="tab-prep" class="tab-panel">
+    <p class="section-label">Before We Record · 录制前准备</p>
+    <div class="prep-card">
+      <h4>Tools to Download · 下载工具</h4>
+      <div class="prep-step">
+        <span class="step-num">01</span>
+        <p class="step-text">
+          Download <strong>腾讯会议 (VooV Meeting)</strong> — we'll use this for recording with separate audio tracks.<br>
+          <a href="https://voovmeeting.com/download-center.html" target="_blank">→ voovmeeting.com/download-center</a>
+        </p>
+      </div>
+      <div class="prep-step">
+        <span class="step-num">02</span>
+        <p class="step-text">
+          Also open your phone's <strong>voice recorder</strong> or any recording app as a backup device. A mobile mic is generally fine — the more recording devices the better.
+        </p>
+      </div>
+    </div>
+    <div class="prep-card">
+      <h4>On Recording Day · 录制当天</h4>
+      <div class="prep-step">
+        <span class="step-num">01</span>
+        <p class="step-text">Find a quiet room. Close windows, silence notifications.</p>
+      </div>
+      <div class="prep-step">
+        <span class="step-num">02</span>
+        <p class="step-text">Join the testing call first — we'll check audio levels together.</p>
+      </div>
+      <div class="prep-step">
+        <span class="step-num">03</span>
+        <p class="step-text">The script is a guide, not a script. Feel free to go off-road. · 大纲是参考，放开讲就好。</p>
+      </div>
+    </div>
+    <div class="prep-card">
+      <h4>Learning Resources · 学习参考</h4>
+      <div class="prep-step">
+        <span class="step-num">①</span>
+        <p class="step-text">小红书：小矮马MATT「如何系统性制作播客」</p>
+      </div>
+      <div class="prep-step">
+        <span class="step-num">②</span>
+        <p class="step-text">Apple Podcast / Spotify: <em>StartUp</em> podcast</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW TAB -->
+  <div id="tab-review" class="tab-panel">
+    <p class="section-label">Review Stages · 审核流程</p>
+    <div class="notice">
+      The host will upload recordings and transcripts here for your review. Please leave comments before each deadline. · 主播会在这里上传录音和文稿供你审阅，请在截止时间前留下反馈。
+    </div>
+    <br>
+
+    <div class="review-stage active" id="stage-1">
+      <p class="stage-num">STAGE 01 · 第一轮</p>
+      <h4>First Cut Review · 初剪审阅</h4>
+      <p style="font-size:0.78rem; color:var(--dust); margin-bottom:1rem">Host uploads transcript + audio after first edit. Guest reviews and leaves comments.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem">
+        <div>
+          <p class="field-label">Transcript (docx/pdf)</p>
+          <div class="upload-zone" onclick="simulateUpload('transcript-1', this)">
+            <p>Click to upload · 点击上传</p>
+            <p class="file-type">.docx · .pdf</p>
+          </div>
+        </div>
+        <div>
+          <p class="field-label">Audio Recording (mp4/mp3)</p>
+          <div class="upload-zone" onclick="simulateUpload('audio-1', this)">
+            <p>Click to upload · 点击上传</p>
+            <p class="file-type">.mp4 · .mp3</p>
+          </div>
+        </div>
+      </div>
+      <p class="field-label">Guest Comments · 嘉宾反馈</p>
+      <textarea class="comment-area" placeholder="Leave your comments here... Any sections to remove, adjust, or approve. · 留下你的反馈，包括需要删除、调整或确认的内容。"></textarea>
+      <br>
+      <button class="btn-primary" style="margin-top:0.75rem" onclick="submitComments(1)">Submit Comments · 提交反馈</button>
+      <p class="saved-note" id="comments-saved-1">✓ Comments submitted · 反馈已提交</p>
+    </div>
+
+    <div class="review-stage locked" id="stage-2">
+      <p class="stage-num">STAGE 02 · 第二轮</p>
+      <h4>Second Review · 二次审阅</h4>
+      <p style="font-size:0.78rem; color:var(--dust); margin-bottom:1rem">Host re-edits based on your feedback and uploads revised version.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem">
+        <div>
+          <p class="field-label">Revised Transcript</p>
+          <div class="upload-zone"><p>Awaiting host upload · 等待主播上传</p><p class="file-type">.docx · .pdf</p></div>
+        </div>
+        <div>
+          <p class="field-label">Revised Audio</p>
+          <div class="upload-zone"><p>Awaiting host upload · 等待主播上传</p><p class="file-type">.mp4 · .mp3</p></div>
+        </div>
+      </div>
+      <p class="field-label">Guest Comments · 嘉宾反馈</p>
+      <textarea class="comment-area" placeholder="Second round feedback..."></textarea>
+      <br>
+      <button class="btn-primary" style="margin-top:0.75rem">Submit Comments · 提交反馈</button>
+    </div>
+
+    <div class="review-stage locked" id="stage-3">
+      <p class="stage-num">STAGE 03 · 终稿</p>
+      <h4>Final Review Before Launch · 上线前终稿审阅</h4>
+      <p style="font-size:0.78rem; color:var(--dust); margin-bottom:1rem">48 hours before launch — your final chance to approve. No content goes live without your green light. · 上线前48小时，最终审核。未经你的确认，内容不会发布。</p>
+      <div class="upload-zone"><p>Awaiting final version · 等待终稿上传</p><p class="file-type">.mp4 · .mp3 · .pdf</p></div>
+    </div>
+  </div>
+
+  <!-- SIGN TAB -->
+  <div id="tab-sign" class="tab-panel">
+    <p class="section-label">Mutual Agreement · 双方确认签署</p>
+    <div class="notice">
+      Available 24 hours before launch. Both host and guest confirm consent for publication. · 上线前24小时开放。双方确认同意发布。
+    </div>
+    <br>
+    <div class="signing-panel">
+      <div class="sign-card">
+        <h4>Host · 主播<br><small style="font-weight:300; font-size:0.85rem; color:var(--dust)">王苔丝 · Tess Wang</small></h4>
+        <div class="signature-pad" id="host-sign-pad" onclick="sign('host')">
+          <span class="hint">Click to sign · 点击签名</span>
+          <span class="sign-name" id="host-sign-name">王苔丝</span>
+        </div>
+        <p style="font-size:0.72rem; color:var(--dust); margin-bottom:0.75rem">I confirm all content has been reviewed and approved for publication.</p>
+        <button class="confirm-btn" onclick="confirmSign('host')">Confirm · 确认</button>
+        <p class="confirmed-badge" id="host-confirmed" style="display:none">✓ Signed on <span id="host-sign-date"></span></p>
+      </div>
+      <div class="sign-card">
+        <h4>Guest · 嘉宾<br><small id="guest-name-sign" style="font-weight:300; font-size:0.85rem; color:var(--dust)"></small></h4>
+        <div class="signature-pad" id="guest-sign-pad" onclick="sign('guest')">
+          <span class="hint">Click to sign · 点击签名</span>
+          <span class="sign-name" id="guest-sign-name"></span>
+        </div>
+        <p style="font-size:0.72rem; color:var(--dust); margin-bottom:0.75rem">I consent to the publication of this episode as reviewed.</p>
+        <button class="confirm-btn" onclick="confirmSign('guest')">Confirm · 确认</button>
+        <p class="confirmed-badge" id="guest-confirmed" style="display:none">✓ Signed on <span id="guest-sign-date"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY TAB -->
+  <div id="tab-privacy" class="tab-panel">
+    <p class="section-label">Privacy Policy · 隐私权益</p>
+    <div class="privacy-block">
+      <h3>本频道尊重每一位嘉宾表达意愿<br><small style="font-size:0.85rem; font-weight:300">We value every sincere expression.</small></h3>
+      <div class="privacy-item">
+        <strong>1.</strong> 录制结束后，你有权要求删除任何不适段落。<br>
+        After recording, you have the right to request removal of any segment you are uncomfortable with.
+      </div>
+      <div class="privacy-item">
+        <strong>2.</strong> 上线前48小时，你会收到初稿和音频进行最终审核。<br>
+        48 hours before publication, you will receive the draft and audio for final review.
+      </div>
+      <div class="privacy-item">
+        <strong>3.</strong> No content will be public without your final <em>"green light."</em> · 未经你的最终确认，内容不会发布。
+      </div>
+      <div class="privacy-item">
+        <strong>4.</strong> 本频道尊重承认语言的力量和其复杂性。嘉宾可以在录制结束之后分享任何关于话题走向和价值引导的担忧。坦诚是世界上最伟大的力量之一，录制结束会积极解答任何问题和担忧。<br><br>
+        This channel acknowledges the power and complexity of language. Guests may raise any concerns after recording about the direction or values communicated. Candour is one of the greatest forces in the world. All concerns will be addressed with full attention and care.
+      </div>
+    </div>
+    <p class="section-label" style="margin-top:1.5rem">Publishing Platforms · 上线平台</p>
+    <div class="platforms">
+      <span class="platform-pill">小宇宙</span>
+      <span class="platform-pill">喜马拉雅</span>
+    </div>
+  </div>
+
+</div><!-- end portal-page -->
+
+<!-- ══ CONTACT PAGE ══ -->
+<div id="contact-page" class="page">
+  <div class="contact-wrapper">
+    <p class="station-number" style="margin-bottom:1rem">CONTACT · 联系方式</p>
+    <h2>Find me<br>anywhere.</h2>
+    <p class="sub">I'm usually quickest on WeChat. 微信回复最快。</p>
+    <div class="contact-item">
+      <span class="contact-type">WeChat</span>
+      <span class="contact-val">I 483640922</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-type">Instagram</span>
+      <span class="contact-val"><a href="https://instagram.com/tess.wang056" target="_blank">@tess.wang056</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-type">Mobile</span>
+      <span class="contact-val"><a href="tel:07498447880">07498 447 880</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-type">Email</span>
+      <span class="contact-val"><a href="mailto:tessxuan@gmail.com">tessxuan@gmail.com</a></span>
+    </div>
+    <div style="margin-top:3rem">
+      <p class="field-label" style="margin-bottom:1rem">Send a message · 发送消息</p>
+      <input type="text" style="width:100%; background:var(--paper); border:1px solid var(--mist); padding:0.75rem 1rem; font-family:'Inter',sans-serif; font-size:0.82rem; color:var(--ink); outline:none; margin-bottom:0.75rem; transition:border-color 0.2s" placeholder="Your name · 你的名字" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--mist)'">
+      <textarea style="width:100%; background:var(--paper); border:1px solid var(--mist); padding:0.75rem 1rem; font-family:'Inter',sans-serif; font-size:0.82rem; color:var(--ink); outline:none; resize:vertical; min-height:120px; margin-bottom:0.75rem; transition:border-color 0.2s" placeholder="Your message · 你的留言" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--mist)'"></textarea>
+      <button class="btn-primary" onclick="alert('Message sent! (Note: backend integration needed for real sending) · 消息已发送！（正式上线需要连接后端）')">Send · 发送</button>
+    </div>
+  </div>
+  <footer style="margin-top:4rem">
+    <p class="f-quote">"I wish I can see you again, good afternoon, good evening, and good."</p>
+    <p class="f-logo">88号驿站 · 王苔丝</p>
+  </footer>
+</div>
+
+<script>
+// ══ DATA ══
+const EPISODES = [
+  {
+    id: 'EP001',
+    code: 'EP001',
+    number: '001',
+    title: 'Solo Traveller — Stories from Egypt & Morocco',
+    guestCode: 'EP001',
+    guestPreferred: 'Solo Traveller',
+    status: 'recording',
+    date: 'March 22, 2025',
+    duration: '1–1.5 hr',
+    topic: 'Recent Travel · Solo Trip Experience',
+    outline: [
+      { section: '第一部分 · Section 1', time: '0–20 min', title: '嘿，老友记 · Greetings & Self-Introduction', detail: 'Host introduction of guest · Guest self-introduction · Why "minimal planning" is the highest standard of travel' },
+      { section: '第二部分 · Section 2', time: '20–30 min', title: '最近的一次旅行 · The Recent Trip', detail: 'What makes solo trips so liberating · Backpacking Egypt & Morocco — adventures along the way' },
+      { section: '第三部分 · Section 3', time: '30–50 min', title: '文化与语言 · Culture & Language', detail: 'How to connect when language fails · Survival skills for unfamiliar environments · Happy encounters across cultures' },
+      { section: '第四部分 · Section 4', time: '50–60 min', title: '饮食 · Fooooood', detail: 'What do people eat in these countries · Local food experiences (hummus lovers rejoice!)' },
+      { section: '第五部分 · Section 5', time: '60–70 min', title: '花费 · Expense', detail: 'Do you need a fortune to travel · Budget travel tips · When is the right time to just go' },
+    ],
+    schedule: [
+      { label: 'Device Testing · 设备测试', name: '设备调试 · Testing Session', bj: '北京时间 16:00–17:00', ld: '伦敦时间 8:00–9:00', date: 'March 21, 2025 (Sat)' },
+      { label: 'Official Recording · 正式录制', name: '正式录制 · Recording Day', bj: '北京时间 16:00–20:00', ld: '伦敦时间 8:00–12:00', date: 'March 22, 2025 (Sun)' },
+      { label: 'Day Before Launch · 上线前一天', name: '上线前 · Pre-Launch', bj: '北京时间 12:00', ld: '伦敦时间 4:00', date: 'TBD by host' },
+    ]
+  }
+];
+
+const MUSIC_SLOTS = [
+  { key: 'intro', label: '开头 Intro' },
+  { key: 'mid1', label: '中插 1 · Interlude 1' },
+  { key: 'mid2', label: '中插 2 · Interlude 2' },
+  { key: 'mid3', label: '中插 3 · Interlude 3' },
+  { key: 'mid4', label: '中插 4 · Interlude 4' },
+  { key: 'outro', label: '结尾 Outro' },
+];
+
+let currentEpisode = null;
+
+// ══ NAV ══
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page + '-page').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ══ EPISODES ══
+function renderEpisodes() {
+  const container = document.getElementById('episodes-container');
+  EPISODES.forEach(ep => {
+    const card = document.createElement('div');
+    card.className = 'ep-card';
+    card.innerHTML = `
+      <p class="ep-number">EP · ${ep.number}</p>
+      <p class="ep-title">${ep.title}</p>
+      <p class="ep-guest">Topic: ${ep.topic}</p>
+      <div class="ep-meta">
+        <span>${ep.date}</span>
+        <span>${ep.duration}</span>
+      </div>
+      <span class="ep-status">${ep.status === 'live' ? '● Live' : '○ In Prep'}</span>
+    `;
+    card.onclick = () => { showPage('guest'); };
+    container.appendChild(card);
+  });
+}
+
+// ══ GUEST ACCESS ══
+function verifyCode() {
+  const code = document.getElementById('code-input').value.trim().toUpperCase();
+  const ep = EPISODES.find(e => e.guestCode.toUpperCase() === code || code === e.code.toUpperCase());
+  if (ep) {
+    document.getElementById('code-error').style.display = 'none';
+    loadPortal(ep);
+  } else {
+    document.getElementById('code-error').style.display = 'block';
+  }
+}
+
+function loadPortal(ep) {
+  currentEpisode = ep;
+  document.getElementById('portal-greeting').textContent = `Welcome, ${ep.guestPreferred} —`;
+  document.getElementById('portal-title').textContent = `Episode ${ep.number} · ${ep.topic}`;
+  document.getElementById('portal-date').textContent = ep.date;
+  document.getElementById('guest-name-sign').textContent = ep.guestPreferred;
+  document.getElementById('guest-sign-name').textContent = ep.guestPreferred;
+  renderOutline(ep);
+  renderSchedule(ep);
+  renderMusicForm();
+  switchTab('overview', document.querySelector('.tab-btn.active'));
+  showPage('portal');
+}
+
+function renderOutline(ep) {
+  const container = document.getElementById('script-outline');
+  container.innerHTML = '';
+  ep.outline.forEach(s => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:var(--cream); border:1px solid var(--mist); padding:1.25rem 1.5rem; margin-bottom:0.75rem;';
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.4rem">
+        <span style="font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--dust); letter-spacing:0.12em">${s.section}</span>
+        <span style="font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--gold)">${s.time}</span>
+      </div>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; margin-bottom:0.4rem">${s.title}</p>
+      <p style="font-size:0.75rem; color:var(--dust); line-height:1.7">${s.detail}</p>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderSchedule(ep) {
+  const container = document.getElementById('schedule-slots');
+  container.innerHTML = '';
+  ep.schedule.forEach((slot, i) => {
+    const div = document.createElement('div');
+    div.className = 'sched-slot';
+    div.innerHTML = `
+      <p class="sched-slot-label">${slot.label}</p>
+      <p class="sched-slot-name">${slot.name}</p>
+      <div class="sched-tz-row">
+        <p class="tz-item">📅 <span>${slot.date}</span></p>
+        <p class="tz-item">🇨🇳 <span>${slot.bj}</span></p>
+        <p class="tz-item">🇬🇧 <span>${slot.ld}</span></p>
+      </div>
+      <div class="avail-toggle">
+        <span style="font-size:0.65rem; color:var(--dust); font-family:'DM Mono',monospace; margin-right:0.25rem; align-self:center">Works for me?</span>
+        <button class="avail-btn" onclick="setAvail(this,'yes',${i})">✓ Yes</button>
+        <button class="avail-btn" onclick="setAvail(this,'no',${i})">✗ No</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function setAvail(btn, val, idx) {
+  const parent = btn.closest('.avail-toggle');
+  parent.querySelectorAll('.avail-btn').forEach(b => { b.classList.remove('yes','no'); });
+  btn.classList.add(val);
+}
+
+function renderMusicForm() {
+  const form = document.getElementById('music-form');
+  form.innerHTML = `
+    <div class="music-row" style="margin-bottom:1rem">
+      <span style="font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--dust); letter-spacing:0.1em">SLOT</span>
+      <span style="font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--dust); letter-spacing:0.1em">SONG NAME · 歌名</span>
+      <span style="font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--dust); letter-spacing:0.1em">TIMESTAMP</span>
+    </div>
+  `;
+  MUSIC_SLOTS.forEach(slot => {
+    const row = document.createElement('div');
+    row.className = 'music-row';
+    row.innerHTML = `
+      <span class="music-label">${slot.label}</span>
+      <input type="text" id="music-${slot.key}" placeholder="Song title · 歌名">
+      <div class="music-time">
+        <input type="text" id="time-start-${slot.key}" placeholder="00:00">
+        <span class="time-sep">–</span>
+        <input type="text" id="time-end-${slot.key}" placeholder="00:00">
+      </div>
+    `;
+    form.appendChild(row);
+  });
+}
+
+function saveMusic() {
+  document.getElementById('music-saved').style.display = 'block';
+  setTimeout(() => { document.getElementById('music-saved').style.display = 'none'; }, 3000);
+}
+
+// ══ TABS ══
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ══ REVIEW ══
+function simulateUpload(id, zone) {
+  zone.innerHTML = `<p style="color:var(--sage); font-size:0.75rem">✓ File uploaded (demo) · 已上传（演示）</p>`;
+}
+
+function submitComments(stage) {
+  const saved = document.getElementById('comments-saved-' + stage);
+  if (saved) { saved.style.display = 'block'; }
+  if (stage === 1) {
+    setTimeout(() => {
+      document.getElementById('stage-2').classList.remove('locked');
+    }, 1000);
+  }
+}
+
+// ══ SIGNING ══
+function sign(role) {
+  document.getElementById(role + '-sign-pad').querySelector('.hint').style.display = 'none';
+  document.getElementById(role + '-sign-name').style.display = 'block';
+}
+
+function confirmSign(role) {
+  const badge = document.getElementById(role + '-confirmed');
+  const dateEl = document.getElementById(role + '-sign-date');
+  badge.style.display = 'inline-flex';
+  dateEl.textContent = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+}
+
+// ══ INIT ══
+renderEpisodes();
+document.getElementById('portal-date').textContent = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+</script>
+</body>
+</html>
